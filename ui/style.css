@@ -1,0 +1,325 @@
+:root {
+    --bg-color: #1a1a1a;
+    --bg-darker: #111111;
+    --toolbar-bg: #252525;
+    --tab-bg: #2d2d2d;
+    --tab-active-bg: #3a3a3a;
+    --tab-hover-bg: #333333;
+    --text-primary: #ffffff;
+    --text-secondary: #cccccc;
+    --border-color: #444444;
+    --accent-color: #00ffcc;
+    --input-bg: #333333;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Inter', sans-serif;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-primary);
+    overflow: hidden;
+    user-select: none;
+    height: 100vh;
+    width: 100vw;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ---------------- Titlebar & Tabs ---------------- */
+#titlebar {
+    position: relative;
+    display: flex;
+    height: 38px;
+    width: 100%;
+    background-color: var(--bg-color);
+}
+
+.drag-region {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 140px;
+    bottom: 0;
+    -webkit-app-region: drag;
+    z-index: 1;
+}
+
+.tabs-container {
+    display: flex;
+    flex: 1;
+    padding: 5px 140px 0 8px; /* 140px right padding to avoid window controls */
+    gap: 4px;
+    z-index: 2;
+    -webkit-app-region: no-drag;
+    align-items: flex-end;
+}
+
+.tab {
+    display: flex;
+    align-items: center;
+    background-color: var(--tab-bg);
+    border-radius: 8px 8px 0 0;
+    padding: 0 12px;
+    min-width: 40px;
+    max-width: 240px;
+    flex: 1 1 0;
+    height: 30px;
+    font-size: 12px;
+    color: var(--text-secondary);
+    cursor: default;
+    transition: background-color 0.2s;
+    border-top: 2px solid transparent;
+    gap: 6px;
+}
+
+.tab:hover {
+    background-color: var(--tab-hover-bg);
+    color: var(--text-primary);
+}
+
+.tab.active {
+    background-color: var(--tab-active-bg);
+    color: var(--text-primary);
+    border-top: 2px solid var(--accent-color);
+}
+
+.tab-title {
+    flex: 1;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.tab-close {
+    font-size: 14px !important;
+    border-radius: 50%;
+    padding: 2px;
+    opacity: 0;
+    transition: opacity 0.15s, background-color 0.15s;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+}
+
+.tab:hover .tab-close,
+.tab.active .tab-close {
+    opacity: 1;
+}
+
+.tab-close:hover {
+    background-color: rgba(255, 80, 80, 0.35);
+    color: #ff8080;
+}
+
+.new-tab-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    color: var(--text-secondary);
+    cursor: pointer;
+    margin-bottom: 2px;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.new-tab-btn:hover {
+    background-color: var(--tab-hover-bg);
+    color: var(--text-primary);
+}
+
+.new-tab-btn span {
+    font-size: 18px;
+}
+
+.tab.dragging {
+    opacity: 0.5;
+    background-color: var(--tab-hover-bg);
+}
+
+/* ---------------- Window Controls ---------------- */
+.window-controls {
+    position: absolute;
+    top: 0;
+    right: 0;
+    display: flex;
+    z-index: 9999;
+    -webkit-app-region: no-drag;
+}
+
+.control-btn {
+    width: 46px;
+    height: 38px;
+    background: transparent;
+    border: none;
+    color: var(--text-secondary);
+    outline: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.15s, color 0.15s;
+}
+
+.control-btn span {
+    font-size: 16px;
+}
+
+.control-btn:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+    color: var(--text-primary);
+}
+
+.control-btn.close:hover {
+    background-color: #e81123;
+    color: #ffffff;
+}
+
+/* ---------------- Toolbar (nav bar row) ---------------- */
+/* Total height: titlebar(38) + toolbar(46) = 84px — MUST match C++ SetWindowPos offset */
+#toolbar {
+    display: flex;
+    align-items: center;
+    height: 46px;
+    min-height: 46px;
+    width: 100%;
+    background-color: var(--toolbar-bg);
+    padding: 0 8px;
+    border-bottom: 1px solid var(--border-color);
+    gap: 6px;
+}
+
+.nav-buttons, .action-buttons {
+    display: flex;
+    gap: 2px;
+    -webkit-app-region: no-drag;
+}
+
+.nav-btn {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: transparent;
+    border: none;
+    color: var(--text-secondary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.nav-btn:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+    color: var(--text-primary);
+}
+
+.nav-btn span {
+    font-size: 18px;
+}
+
+.security-active {
+    color: var(--accent-color) !important;
+}
+
+.security-active:hover {
+    background-color: rgba(0, 255, 204, 0.1) !important;
+}
+
+.address-bar-container {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    background-color: var(--input-bg);
+    border-radius: 20px;
+    padding: 0 14px;
+    height: 32px;
+    border: 1px solid var(--border-color);
+    transition: border-color 0.2s, box-shadow 0.2s;
+    -webkit-app-region: no-drag;
+    gap: 8px;
+}
+
+#url-input {
+    flex: 1;
+    min-width: 0;
+    background: transparent;
+    border: none;
+    color: var(--text-primary);
+    font-size: 13px;
+    outline: none;
+}
+
+/* ---------------- Dropdown Menu ---------------- */
+#dropdown-menu {
+    position: absolute;
+    top: 40px;
+    right: 0;
+    width: 200px;
+    background-color: var(--toolbar-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+    display: flex;
+    flex-direction: column;
+    padding: 8px 0;
+    z-index: 100;
+}
+
+.dropdown-hidden {
+    display: none !important;
+}
+
+.dropdown-item {
+    padding: 10px 16px;
+    font-size: 13px;
+    color: var(--text-primary);
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.dropdown-item:hover {
+    background-color: var(--tab-hover-bg);
+}
+
+.dropdown-divider {
+    height: 1px;
+    background-color: var(--border-color);
+    margin: 4px 0;
+}
+
+.address-bar-container:focus-within {
+    border-color: var(--accent-color);
+    box-shadow: 0 0 0 1px var(--accent-color);
+}
+
+.lock-icon {
+    font-size: 15px !important;
+    color: #00cc99;
+    flex-shrink: 0;
+}
+
+#url-input {
+    flex: 1;
+    background: transparent;
+    border: none;
+    color: #ffffff !important;
+    font-size: 13px;
+    outline: none;
+    caret-color: var(--accent-color);
+}
+
+#url-input::placeholder {
+    color: #888888;
+}

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>vapor</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Load an elegant font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <!-- Load icons -->
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet">
+</head>
+<body>
+    <div id="titlebar">
+        <!-- Drag region -->
+        <div class="drag-region"></div>
+        
+        <!-- Tabs -->
+        <div class="tabs-container">
+            <div class="tab active" data-tab-id="1">
+                <span class="tab-title">New Tab</span>
+                <span class="material-icons-round tab-close">close</span>
+            </div>
+            <div class="new-tab-btn">
+                <span class="material-icons-round">add</span>
+            </div>
+        </div>
+
+        <!-- Custom Window Controls -->
+        <div class="window-controls">
+            <button id="btn-minimize" class="control-btn minimize"><span class="material-icons-round">remove</span></button>
+            <button id="btn-maximize" class="control-btn maximize"><span class="material-icons-round">crop_square</span></button>
+            <button id="btn-close" class="control-btn close"><span class="material-icons-round">close</span></button>
+        </div>
+    </div>
+
+    <div id="toolbar">
+        <div class="nav-buttons">
+            <button id="btn-back" class="nav-btn"><span class="material-icons-round">arrow_back</span></button>
+            <button id="btn-forward" class="nav-btn"><span class="material-icons-round">arrow_forward</span></button>
+            <button id="btn-refresh" class="nav-btn"><span class="material-icons-round">refresh</span></button>
+        </div>
+        
+        <div class="address-bar-container">
+            <span class="material-icons-round lock-icon">lock</span>
+            <input type="text" id="url-input" placeholder="Search or enter web address">
+        </div>
+        
+        <div class="action-buttons">
+            <!-- Toggle for Zero-Trace/Read-Only Mode -->
+            <button id="btn-security" class="nav-btn security-active" title="Security Mode">
+                <span class="material-icons-round">shield</span>
+            </button>
+            
+            <div style="position: relative;">
+                <button id="btn-menu" class="nav-btn"><span class="material-icons-round">more_vert</span></button>
+                <div id="dropdown-menu" class="dropdown-hidden">
+                    <div class="dropdown-item" id="menu-new-tab">New Tab</div>
+                    <div class="dropdown-divider"></div>
+                    <div class="dropdown-item" id="menu-settings">Settings</div>
+                    <div class="dropdown-item" id="menu-about">About</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- The actual web content will be drawn by C++ beneath this UI -->
+    
+    <script src="app.js"></script>
+</body>
+</html>
